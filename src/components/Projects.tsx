@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ExternalLink,
@@ -41,9 +41,13 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Full 138-domain live directory state
+  const INITIAL_VISIBLE = 16;
+  const LOAD_MORE_STEP = 16;
   const [regionFilter, setRegionFilter] = useState<'All' | WebsiteRegion>('All');
   const [directorySearch, setDirectorySearch] = useState<string>('');
   const [directorySeed, setDirectorySeed] = useState<number>(1);
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   // Close modal with Escape key
   useEffect(() => {
@@ -82,6 +86,38 @@ export default function Projects() {
     void directorySeed;
     return shuffleItems(list);
   }, [regionFilter, activeFilter, directorySearch, directorySeed]);
+
+  // Reset visible count back to 16 whenever filters, search, or shuffle change
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE);
+  }, [regionFilter, activeFilter, directorySearch, directorySeed]);
+
+  const displayedWebsites = useMemo(
+    () => filteredWebsites.slice(0, visibleCount),
+    [filteredWebsites, visibleCount]
+  );
+
+  const hasMoreWebsites = visibleCount < filteredWebsites.length;
+
+  // Automatically expand the list as the user scrolls to the sentinel
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!sentinel || !hasMoreWebsites) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) =>
+            Math.min(prev + LOAD_MORE_STEP, filteredWebsites.length)
+          );
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [hasMoreWebsites, filteredWebsites.length]);
 
   const handleShuffleAll = () => {
     setShuffleSeed((s) => s + 1);
@@ -313,40 +349,59 @@ export default function Projects() {
 
           {/* Results summary */}
           <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 tabular-nums">
-            Showing {filteredWebsites.length} live website{filteredWebsites.length === 1 ? '' : 's'}
+            Showing {displayedWebsites.length} of {filteredWebsites.length} live website{filteredWebsites.length === 1 ? '' : 's'}
             {activeFilter !== 'All' ? ` in ${activeFilter}` : ''}
             {regionFilter !== 'All' ? ` · ${regionFilter}` : ''}
           </p>
 
           {/* Compact Scannable Domain Grid */}
-          {filteredWebsites.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-              {filteredWebsites.map((site) => (
-                <a
-                  key={`${site.url}-${directorySeed}`}
-                  href={site.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121927] px-4 py-3.5 hover:border-[#006341] dark:hover:border-[#00b377] transition-colors flex flex-col justify-between gap-2 min-w-0"
-                >
-                  <div className="flex items-start justify-between gap-2 min-w-0">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#006341] dark:group-hover:text-[#00b377] transition-colors truncate">
-                      {site.name}
-                    </span>
-                    <ExternalLink
-                      size={13}
-                      className="text-slate-400 group-hover:text-[#006341] dark:group-hover:text-[#00b377] shrink-0 mt-0.5"
-                    />
-                  </div>
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
-                    {site.domain}
-                  </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                    {site.subGroup} · {site.category}
-                  </div>
-                </a>
-              ))}
-            </div>
+          {displayedWebsites.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                {displayedWebsites.map((site) => (
+                  <a
+                    key={`${site.url}-${directorySeed}`}
+                    href={site.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121927] px-4 py-3.5 hover:border-[#006341] dark:hover:border-[#00b377] transition-colors flex flex-col justify-between gap-2 min-w-0"
+                  >
+                    <div className="flex items-start justify-between gap-2 min-w-0">
+                      <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#006341] dark:group-hover:text-[#00b377] transition-colors truncate">
+                        {site.name}
+                      </span>
+                      <ExternalLink
+                        size={13}
+                        className="text-slate-400 group-hover:text-[#006341] dark:group-hover:text-[#00b377] shrink-0 mt-0.5"
+                      />
+                    </div>
+                    <div className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+                      {site.domain}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {site.subGroup} · {site.category}
+                    </div>
+                  </a>
+                ))}
+              </div>
+
+              {/* Scroll sentinel for automatic expansion */}
+              {hasMoreWebsites && (
+                <div ref={loadMoreRef} className="mt-8 flex flex-col items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) =>
+                        Math.min(prev + LOAD_MORE_STEP, filteredWebsites.length)
+                      )
+                    }
+                    className="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#121927] text-sm font-medium text-slate-700 dark:text-slate-200 hover:border-[#006341] dark:hover:border-[#00b377] transition-colors cursor-pointer tabular-nums"
+                  >
+                    Show {Math.min(LOAD_MORE_STEP, filteredWebsites.length - displayedWebsites.length)} more ({filteredWebsites.length - displayedWebsites.length} remaining)
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 py-12 text-center">
               <p className="text-sm text-slate-600 dark:text-slate-400">

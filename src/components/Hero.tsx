@@ -10,7 +10,7 @@ export default function Hero({ onExploreProjects }: HeroProps) {
   const stats = [
     { value: PROFILE.yearsExp, label: 'Years Experience' },
     { value: `${ALL_LIVE_WEBSITES.length}`, label: 'Live Production Sites' },
-    { value: '5', label: 'Countries Served (UK · AU · NZ · SG · MM)' },
+    { value: '6', label: 'Countries Served (UK · AU · NZ · SG · MM · TH)' },
     { value: 'Full Stack', label: 'Headless CMS · REST API · SEO' },
   ];
 

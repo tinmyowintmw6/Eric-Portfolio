@@ -33,7 +33,8 @@ export type WebsiteRegion =
   | 'AU Bus Hire & Travel'
   | 'AU Regional Network'
   | 'Singapore (TINL)'
-  | 'Myanmar (SSS & DataLink)';
+  | 'Myanmar (SSS & DataLink)'
+  | 'Thailand (Phuket)';
 
 export interface LiveWebsite {
   name: string;

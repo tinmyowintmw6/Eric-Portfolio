@@ -362,6 +362,28 @@ export const FEATURED_PROJECTS: Project[] = [
       'SEO setup with Google Analytics and Google Tag Manager',
     ],
   },
+  {
+    id: 'vigeo-retreats-phuket',
+    title: 'Vigeo Retreats Phuket',
+    description:
+      'WordPress retreat booking and e-commerce website in Phuket, Thailand with integrated WooCommerce shopping cart and checkout workflows.',
+    longDescription:
+      'Built and customized Vigeo Retreats (vigeoretreats.com) for Phuket, Thailand on WordPress with full WooCommerce shopping cart functionality. Enables visitors to browse wellness retreat packages, manage cart selections, and complete bookings cleanly with responsive mobile design, performance optimization, and SEO structure.',
+    category: 'Full Stack',
+    tags: ['WordPress', 'WooCommerce', 'Shopping Cart', 'E-Commerce', 'SEO'],
+    liveUrl: 'https://vigeoretreats.com/',
+    company: 'Freelance Client',
+    region: 'Phuket, Thailand',
+    role: 'Full Stack WordPress Developer',
+    year: '2025',
+    previewVariant: 'ecommerce',
+    features: [
+      'WordPress website customized for wellness retreat packages in Phuket',
+      'Full WooCommerce shopping cart, product configuration, and checkout flow',
+      'Responsive mobile-first booking experience across devices',
+      'Performance tuning, SSL security, and on-page SEO setup',
+    ],
+  },
 ];
 
 function makeSite(
@@ -379,7 +401,7 @@ function makeSite(
   return { name, url: normalizedUrl, domain, region, category, subGroup };
 }
 
-// All 138 unique production websites from Eric's prompt and attached Resume
+// All 139 unique production websites from Eric's prompt, resume, and added projects
 export const ALL_LIVE_WEBSITES: LiveWebsite[] = [
   // Flagship, Booking, Corporate & Directories (from prompt + resume)
   makeSite('https://perthbusandcoachcharter.com.au/', 'Perth Bus & Coach Charter (Headless CMS / REST API)', 'Flagship & Booking', 'Full Stack', 'Headless CMS & Booking'),
@@ -542,6 +564,9 @@ export const ALL_LIVE_WEBSITES: LiveWebsite[] = [
   makeSite('https://safhi.com.sg/', 'SAFHI International Trading', 'Myanmar (SSS & DataLink)', 'Frontend', 'Super Seven Stars'),
   makeSite('http://abank.com.mm/', 'A-Bank Myanmar', 'Myanmar (SSS & DataLink)', 'Systems', 'Banking (DataLink)'),
   makeSite('https://www.gbank.com.mm/', 'G-Bank Myanmar', 'Myanmar (SSS & DataLink)', 'Systems', 'Banking (DataLink)'),
+
+  // Thailand (Phuket)
+  makeSite('https://vigeoretreats.com/', 'Vigeo Retreats (WooCommerce)', 'Thailand (Phuket)', 'Full Stack', 'WordPress · WooCommerce'),
 ];
 
 export const BLOG_POSTS: BlogPost[] = [

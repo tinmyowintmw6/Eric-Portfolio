@@ -33,6 +33,7 @@ const REGION_FILTERS: Array<'All' | WebsiteRegion> = [
   'AU Regional Network',
   'Singapore (TINL)',
   'Myanmar (SSS & DataLink)',
+  'Thailand (Phuket)',
 ];
 
 export default function Projects() {
@@ -40,7 +41,7 @@ export default function Projects() {
   const [shuffleSeed, setShuffleSeed] = useState<number>(1);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  // Full 138-domain live directory state
+  // Full 139-domain live directory state
   const INITIAL_VISIBLE = 16;
   const LOAD_MORE_STEP = 16;
   const [regionFilter, setRegionFilter] = useState<'All' | WebsiteRegion>('All');
@@ -270,7 +271,7 @@ export default function Projects() {
           </AnimatePresence>
         </motion.div>
 
-        {/* Complete Live Production Websites Directory (All 138 Domains) */}
+        {/* Complete Live Production Websites Directory (All 139 Domains) */}
         <div className="mt-20 pt-14 border-t border-slate-200 dark:border-slate-800">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
             <div className="max-w-2xl">

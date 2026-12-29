@@ -49,31 +49,9 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarP
         <a
           href="#about"
           onClick={(e) => handleLinkClick(e, '#about')}
-          className="font-serif font-bold text-xl tracking-tight text-[#006341] dark:text-[#00a36c] whitespace-nowrap shrink-0 flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006341] rounded"
+          className="font-sans font-bold text-xl tracking-tight text-[#006341] dark:text-[#00a36c] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006341] rounded"
         >
-          <svg
-            viewBox="0 0 100 100"
-            className="w-6 h-6 shrink-0"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M 50 82 L 16 46 L 36 16 L 50 36 L 35 50 M 50 82 L 50 36"
-              stroke="#006341"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M 50 82 L 66 66 L 55 50 L 66 36 L 50 16 L 82 46"
-              stroke="#a6192e"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span>Eric</span>
+          Eric
         </a>
 
         {/* Zone 2: 5 concise single-line text links */}

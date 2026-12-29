@@ -12,7 +12,6 @@ export const PROFILE = {
   nickname: 'Eric',
   role: 'Full Stack Web Developer & Frontend Engineer',
   subtitle: 'Technical SEO Webmaster · WordPress, React, Next.js & Headless CMS',
-  location: 'Bangkok, Thailand',
   yearsExp: '9+',
   email: 'tinmyowintmw6@gmail.com',
   phone: '+66 94 993 1790',

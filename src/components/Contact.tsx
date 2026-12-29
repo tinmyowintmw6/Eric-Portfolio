@@ -3,7 +3,6 @@ import {
   Mail,
   Phone,
   MessageCircle,
-  MapPin,
   Github,
   Linkedin,
   Send,
@@ -113,7 +112,7 @@ export default function Contact() {
             Contact &amp; Availability
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
-            Available for Full Stack Web Developer roles, Frontend Engineering projects, Headless CMS / REST API builds, and Technical SEO consulting.
+            Available for freelance projects and open to Full Stack and Frontend Developer roles—including Headless CMS, REST API builds, and Technical SEO consulting.
           </p>
         </div>
 
@@ -137,7 +136,7 @@ export default function Contact() {
               <div className="flex items-start gap-3.5">
                 <Phone size={18} className="text-[#006341] dark:text-[#00b377] mt-0.5 shrink-0" />
                 <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">Phone (Thailand)</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Phone</div>
                   <a
                     href={PROFILE.phoneHref}
                     className="text-sm font-semibold text-slate-900 dark:text-white hover:text-[#006341] dark:hover:text-[#00b377] tabular-nums"
@@ -163,16 +162,6 @@ export default function Contact() {
                     <span className="block text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">
                       Line ID: {PROFILE.lineId}
                     </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <MapPin size={18} className="text-[#006341] dark:text-[#00b377] mt-0.5 shrink-0" />
-                <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">Location</div>
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                    {PROFILE.location}
                   </div>
                 </div>
               </div>

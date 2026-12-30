@@ -51,7 +51,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection }: NavbarP
           onClick={(e) => handleLinkClick(e, '#about')}
           className="font-sans font-bold text-xl tracking-tight text-[#006341] dark:text-[#00a36c] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#006341] rounded"
         >
-          Eric
+          ERIC
         </a>
 
         {/* Zone 2: 5 concise single-line text links */}
